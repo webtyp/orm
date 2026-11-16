@@ -60,6 +60,7 @@ func (d *DB) Create(m model.Model) error {
 		columns = append(columns, f.Name)
 		values = append(values, allValues[i])
 	}
+	columns, values = withTextSearch(m, columns, values)
 	q := storage.Query{
 		Action:  storage.ActionCreate,
 		Table:   m.ModelName(),
@@ -164,6 +165,10 @@ func (d *DB) updateFields(m model.Model, fields []string, cond storage.Condition
 		}
 	}
 
+	touch := textSearchTouchOf(schema, fields)
+	if touch == touchAll {
+		columns, values = withTextSearch(m, columns, values)
+	}
 	conds := append([]storage.Condition{cond}, rest...)
 	q := storage.Query{
 		Action:     storage.ActionUpdate,
@@ -171,6 +176,9 @@ func (d *DB) updateFields(m model.Model, fields []string, cond storage.Condition
 		Columns:    columns,
 		Values:     values,
 		Conditions: conds,
+	}
+	if touch == touchSome {
+		return d.rewriteThenUpdate(m, fields, q)
 	}
 	plan, err := d.conn.Compile(q, m)
 	if err != nil {
@@ -200,6 +208,7 @@ func (d *DB) Update(m model.Model, cond storage.Condition, rest ...storage.Condi
 			values[i] = nil
 		}
 	}
+	columns, values = withTextSearch(m, columns, values)
 	q := storage.Query{
 		Action:     storage.ActionUpdate,
 		Table:      m.ModelName(),

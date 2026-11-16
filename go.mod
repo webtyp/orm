@@ -3,13 +3,13 @@ module webtyp.com/orm
 go 1.26.8
 
 require (
-	webtyp.com/fmt v1.0.2
-	webtyp.com/model v0.2.23
+	webtyp.com/fmt v1.0.3
+	webtyp.com/model v0.2.24
 )
 
 require (
-	webtyp.com/crud v0.0.15
-	webtyp.com/storage v0.2.3
+	webtyp.com/crud v0.0.17
+	webtyp.com/storage v0.2.8
 )
 
 require (

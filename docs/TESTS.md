@@ -29,3 +29,8 @@
 | [TestUpdateFieldsAppliesToEveryMatchedRow](../tests/update_fields_test.go) | UpdateFields applies to every matched row |
 | [TestDeleteRemovesEveryMatchedRow](../tests/update_fields_test.go) | Delete removes every matched row |
 | [TestQB_ILikeIgnoresCase](../tests/qb_ilike_test.go) | ILike matches a pattern ignoring upper and lower case |
+| [TestTextSearch_CreateWritesIt](../tests/text_search_test.go) | Create writes text_search computed from the row. |
+| [TestTextSearch_PartialUpdateMixesStoredRow](../tests/text_search_test.go) | UpdateFields of some searchable fields mixes new values with the stored row. |
+| [TestTextSearch_UpdateOfOtherFieldsKeepsIt](../tests/text_search_test.go) | UpdateFields of non-searchable fields leaves text_search untouched. |
+| [TestTextSearch_PartialUpdateWhoseConditionChanges](../tests/text_search_test.go) | A condition on a column the update changes still rewrites text_search. |
+| [TestTextSearch_FullUpdateWritesIt](../tests/text_search_test.go) | Update of the whole row recomputes text_search. |
