@@ -7,8 +7,8 @@ import (
 	"webtyp.com/storage"
 )
 
-// FieldTenant is the column a TenantStore stamps and filters.
-const FieldTenant = "tenant_id"
+// FieldTenant is the column a TenantStore stamps and filters (crud.FieldTenant: one name for the whole stack).
+const FieldTenant = crud.FieldTenant
 
 var (
 	ErrNoTenantField  = fmt.Err("orm: TenantStore on a table without a tenant_id field; add the field or use orm.GlobalStore")
