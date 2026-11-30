@@ -11,7 +11,6 @@ import (
 // on top of it (see docs/ARQUITECTURE.md).
 type DB struct {
 	conn storage.Conn
-	log  func(messages ...any)
 }
 
 // New wraps a storage.Conn (a backend's Executor+Compiler pair, e.g. sqlt.Open(dsn) or mem.New())
@@ -19,18 +18,6 @@ type DB struct {
 // so an Executor from one backend can never be paired with a Compiler from another.
 func New(conn storage.Conn) *DB {
 	return &DB{conn: conn}
-}
-
-// SetLog sets the log function for warnings and informational messages.
-// If not set, messages are silently discarded.
-func (d *DB) SetLog(fn func(messages ...any)) {
-	d.log = fn
-}
-
-func (d *DB) logw(messages ...any) {
-	if d.log != nil {
-		d.log(messages...)
-	}
 }
 
 // Create inserts a new model into the database.

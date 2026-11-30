@@ -27,7 +27,7 @@ func (d *DB) Tx(fn func(tx *DB) error) error {
 	// storage.Compiler on its own, so txDB.conn wraps it back together with the original
 	// compiler half via boundConn (below) — the same "conn = exec+compile" pairing New()
 	// enforces, kept intact across a transaction boundary.
-	txDB := &DB{conn: boundConn{TxBoundExecutor: bound, Compiler: d.conn}, log: d.log}
+	txDB := &DB{conn: boundConn{TxBoundExecutor: bound, Compiler: d.conn}}
 
 	if err := fn(txDB); err != nil {
 		bound.Rollback()
