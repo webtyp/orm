@@ -8,7 +8,7 @@ require (
 )
 
 require (
-	webtyp.com/crud v0.0.22
+	webtyp.com/crud v0.0.23
 	webtyp.com/storage v0.2.8
 )
 
@@ -17,6 +17,8 @@ require (
 	webtyp.com/definitioncheck v0.0.3 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.15 // indirect
+	webtyp.com/files v0.0.4 // indirect
+	webtyp.com/filetype v0.1.3 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/router v0.5.11 // indirect
