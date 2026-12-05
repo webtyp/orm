@@ -21,5 +21,5 @@ require (
 	webtyp.com/msgtype v0.1.2 // indirect
 	webtyp.com/router v0.5.11 // indirect
 	webtyp.com/securityevent v0.0.2 // indirect
-	webtyp.com/time v0.6.7 // indirect
+	webtyp.com/time v0.6.8 // indirect
 )
