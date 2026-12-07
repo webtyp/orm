@@ -9,7 +9,7 @@ require (
 
 require (
 	webtyp.com/crud v0.0.23
-	webtyp.com/storage v0.2.8
+	webtyp.com/storage v0.2.9
 )
 
 require (
