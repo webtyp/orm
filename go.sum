@@ -1,7 +1,7 @@
 webtyp.com/calendar v0.1.0 h1:lI0i74Ghee+fnYDx2P6XFJQKLyJKTeQbg4eT9IK8980=
 webtyp.com/calendar v0.1.0/go.mod h1:lHsVxVDpLBAGKovlPew9d5c0YiMoNQxfUHG8OfXDhHk=
-webtyp.com/crud v0.0.34 h1:ZP5QJVCX5VIJCHQCLZxJQtD70CVTqCq9V+/ajcPIK9c=
-webtyp.com/crud v0.0.34/go.mod h1:ilRtpmrSLRCcTbgmK3NxJjCpnUhGq/Pnw/HlVcp88i4=
+webtyp.com/crud v0.0.41 h1:JJUxlLlSw08msCUcNJ3ZgNgzQpEuW3uAJUPJZ6Qqzvw=
+webtyp.com/crud v0.0.41/go.mod h1:uk4R3HXeOL1JB/wzxW5VtIenAenlXA074X2bImiKYr0=
 webtyp.com/definitioncheck v0.0.14 h1:PJA4NsmZJqXpCiczU5FrhcTGl0qLzJq0juhNMaxRtmg=
 webtyp.com/definitioncheck v0.0.14/go.mod h1:pY1hJGPl2oS3J9taT10R98TIbCwxomnoJ5SVZeGZgqk=
 webtyp.com/escape v0.1.0 h1:LvAiviOM15TUiJBUK4CO7TLp3oAQ+GoKunaVTVKsklA=
@@ -28,3 +28,5 @@ webtyp.com/storage v0.2.9 h1:l9zmBO4LgGiihPaG3lEVsfyH6X/JLIG6VsXvApdD19Y=
 webtyp.com/storage v0.2.9/go.mod h1:wI7dY1W2M/P6f51as2uSUthPaeE8pmOz9M3NkPfoZXg=
 webtyp.com/time v0.6.8 h1:WEFpKYfg4+HvjcWsx/BIk7rYoTDuMeZtKoKXLz2M8iA=
 webtyp.com/time v0.6.8/go.mod h1:x5ac3DVAdZiNQVP4KYhS+vBSQUejGkDOYJfy4zqSaRQ=
+webtyp.com/unixid v0.3.6 h1:/y6I3f0dItpPPAKuj0L9cOzr+1Rm41LZRZbe5QrKxNA=
+webtyp.com/unixid v0.3.6/go.mod h1:l3nXShIFRFx73LvidtDdgV0BQgxd9TZpBLWzXBbc2c4=
