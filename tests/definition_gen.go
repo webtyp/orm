@@ -4,7 +4,6 @@ package tests
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 )
 
 type User struct {
@@ -58,6 +57,9 @@ func (m *User) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*User) Allow() model.Action     { return UserModel.Allow }
+func (*UserList) Allow() model.Action { return UserModel.Allow }
+
 var User_ = struct {
 	Id string
 	FirstName string
@@ -74,23 +76,6 @@ var User_ = struct {
 	Score: "score",
 	IsActive: "is_active",
 	Avatar: "avatar",
-}
-
-func ReadOneUser(qb *orm.QB, model *User) (*User, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllUser(qb *orm.QB) (UserList, error) {
-	var results UserList
-	err := qb.ReadAll(
-		func() model.Model { return &User{} },
-		func(m model.Model) { results = append(results, m.(*User)) },
-	)
-	return results, err
 }
 
 type Order struct {
@@ -132,6 +117,9 @@ func (m *Order) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*Order) Allow() model.Action     { return OrderModel.Allow }
+func (*OrderList) Allow() model.Action { return OrderModel.Allow }
+
 var Order_ = struct {
 	Id string
 	UserId string
@@ -140,23 +128,6 @@ var Order_ = struct {
 	Id: "id",
 	UserId: "user_id",
 	Total: "total",
-}
-
-func ReadOneOrder(qb *orm.QB, model *Order) (*Order, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllOrder(qb *orm.QB) (OrderList, error) {
-	var results OrderList
-	err := qb.ReadAll(
-		func() model.Model { return &Order{} },
-		func(m model.Model) { results = append(results, m.(*Order)) },
-	)
-	return results, err
 }
 
 func (m *Order) SchemaExt() []model.FieldExt {
@@ -211,6 +182,9 @@ func (m *ModelWithIgnored) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*ModelWithIgnored) Allow() model.Action     { return ModelWithIgnoredModel.Allow }
+func (*ModelWithIgnoredList) Allow() model.Action { return ModelWithIgnoredModel.Allow }
+
 var ModelWithIgnored_ = struct {
 	Id string
 	Name string
@@ -221,23 +195,6 @@ var ModelWithIgnored_ = struct {
 	Name: "name",
 	Tags: "tags",
 	Score: "score",
-}
-
-func ReadOneModelWithIgnored(qb *orm.QB, model *ModelWithIgnored) (*ModelWithIgnored, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllModelWithIgnored(qb *orm.QB) (ModelWithIgnoredList, error) {
-	var results ModelWithIgnoredList
-	err := qb.ReadAll(
-		func() model.Model { return &ModelWithIgnored{} },
-		func(m model.Model) { results = append(results, m.(*ModelWithIgnored)) },
-	)
-	return results, err
 }
 
 type MultiA struct {
@@ -276,29 +233,15 @@ func (m *MultiA) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*MultiA) Allow() model.Action     { return MultiAModel.Allow }
+func (*MultiAList) Allow() model.Action { return MultiAModel.Allow }
+
 var MultiA_ = struct {
 	Id string
 	Name string
 }{
 	Id: "id",
 	Name: "name",
-}
-
-func ReadOneMultiA(qb *orm.QB, model *MultiA) (*MultiA, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllMultiA(qb *orm.QB) (MultiAList, error) {
-	var results MultiAList
-	err := qb.ReadAll(
-		func() model.Model { return &MultiA{} },
-		func(m model.Model) { results = append(results, m.(*MultiA)) },
-	)
-	return results, err
 }
 
 type MultiB struct {
@@ -337,29 +280,15 @@ func (m *MultiB) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*MultiB) Allow() model.Action     { return MultiBModel.Allow }
+func (*MultiBList) Allow() model.Action { return MultiBModel.Allow }
+
 var MultiB_ = struct {
 	Id string
 	Value string
 }{
 	Id: "id",
 	Value: "value",
-}
-
-func ReadOneMultiB(qb *orm.QB, model *MultiB) (*MultiB, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllMultiB(qb *orm.QB) (MultiBList, error) {
-	var results MultiBList
-	err := qb.ReadAll(
-		func() model.Model { return &MultiB{} },
-		func(m model.Model) { results = append(results, m.(*MultiB)) },
-	)
-	return results, err
 }
 
 type NumericTypes struct {
@@ -401,6 +330,9 @@ func (m *NumericTypes) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*NumericTypes) Allow() model.Action     { return NumericTypesModel.Allow }
+func (*NumericTypesList) Allow() model.Action { return NumericTypesModel.Allow }
+
 var NumericTypes_ = struct {
 	IdNumeric string
 	CountUint string
@@ -409,23 +341,6 @@ var NumericTypes_ = struct {
 	IdNumeric: "id_numeric",
 	CountUint: "count_uint",
 	RatioF32: "ratio_f32",
-}
-
-func ReadOneNumericTypes(qb *orm.QB, model *NumericTypes) (*NumericTypes, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllNumericTypes(qb *orm.QB) (NumericTypesList, error) {
-	var results NumericTypesList
-	err := qb.ReadAll(
-		func() model.Model { return &NumericTypes{} },
-		func(m model.Model) { results = append(results, m.(*NumericTypes)) },
-	)
-	return results, err
 }
 
 type RefNoColumn struct {
@@ -464,6 +379,9 @@ func (m *RefNoColumn) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*RefNoColumn) Allow() model.Action     { return RefNoColumnModel.Allow }
+func (*RefNoColumnList) Allow() model.Action { return RefNoColumnModel.Allow }
+
 var RefNoColumn_ = struct {
 	IdRef string
 	ParentId string
@@ -472,26 +390,9 @@ var RefNoColumn_ = struct {
 	ParentId: "parent_id",
 }
 
-func ReadOneRefNoColumn(qb *orm.QB, model *RefNoColumn) (*RefNoColumn, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllRefNoColumn(qb *orm.QB) (RefNoColumnList, error) {
-	var results RefNoColumnList
-	err := qb.ReadAll(
-		func() model.Model { return &RefNoColumn{} },
-		func(m model.Model) { results = append(results, m.(*RefNoColumn)) },
-	)
-	return results, err
-}
-
 func (m *RefNoColumn) SchemaExt() []model.FieldExt {
 	return []model.FieldExt{
-		{Field: RefNoColumnModel.Fields[1], Ref: "multi_a", RefColumn: "", OnDelete: ""},
+		{Field: RefNoColumnModel.Fields[1], Ref: "multi_a_records", RefColumn: "", OnDelete: ""},
 	}
 }
 
@@ -531,29 +432,15 @@ func (m *PointerReceiver) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*PointerReceiver) Allow() model.Action     { return PointerReceiverModel.Allow }
+func (*PointerReceiverList) Allow() model.Action { return PointerReceiverModel.Allow }
+
 var PointerReceiver_ = struct {
 	Id string
 	Name string
 }{
 	Id: "id",
 	Name: "name",
-}
-
-func ReadOnePointerReceiver(qb *orm.QB, model *PointerReceiver) (*PointerReceiver, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllPointerReceiver(qb *orm.QB) (PointerReceiverList, error) {
-	var results PointerReceiverList
-	err := qb.ReadAll(
-		func() model.Model { return &PointerReceiver{} },
-		func(m model.Model) { results = append(results, m.(*PointerReceiver)) },
-	)
-	return results, err
 }
 
 type UserForm struct {
@@ -604,6 +491,9 @@ func (m *UserForm) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*UserForm) Allow() model.Action     { return UserFormModel.Allow }
+func (*UserFormList) Allow() model.Action { return UserFormModel.Allow }
+
 var UserForm_ = struct {
 	Id string
 	Name string
@@ -618,23 +508,6 @@ var UserForm_ = struct {
 	Password: "password",
 	Bio: "bio",
 	Age: "age",
-}
-
-func ReadOneUserForm(qb *orm.QB, model *UserForm) (*UserForm, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllUserForm(qb *orm.QB) (UserFormList, error) {
-	var results UserFormList
-	err := qb.ReadAll(
-		func() model.Model { return &UserForm{} },
-		func(m model.Model) { results = append(results, m.(*UserForm)) },
-	)
-	return results, err
 }
 
 type LoginForm struct {
@@ -748,6 +621,9 @@ func (m *UserWithComposition) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*UserWithComposition) Allow() model.Action     { return UserWithCompositionModel.Allow }
+func (*UserWithCompositionList) Allow() model.Action { return UserWithCompositionModel.Allow }
+
 var UserWithComposition_ = struct {
 	Id string
 	Name string
@@ -756,23 +632,6 @@ var UserWithComposition_ = struct {
 	Id: "id",
 	Name: "name",
 	HomeAddr: "home_addr",
-}
-
-func ReadOneUserWithComposition(qb *orm.QB, model *UserWithComposition) (*UserWithComposition, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllUserWithComposition(qb *orm.QB) (UserWithCompositionList, error) {
-	var results UserWithCompositionList
-	err := qb.ReadAll(
-		func() model.Model { return &UserWithComposition{} },
-		func(m model.Model) { results = append(results, m.(*UserWithComposition)) },
-	)
-	return results, err
 }
 
 type UserWithNoTilde struct {
@@ -811,29 +670,15 @@ func (m *UserWithNoTilde) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*UserWithNoTilde) Allow() model.Action     { return UserWithNoTildeModel.Allow }
+func (*UserWithNoTildeList) Allow() model.Action { return UserWithNoTildeModel.Allow }
+
 var UserWithNoTilde_ = struct {
 	Id string
 	Nombre string
 }{
 	Id: "id",
 	Nombre: "nombre",
-}
-
-func ReadOneUserWithNoTilde(qb *orm.QB, model *UserWithNoTilde) (*UserWithNoTilde, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllUserWithNoTilde(qb *orm.QB) (UserWithNoTildeList, error) {
-	var results UserWithNoTildeList
-	err := qb.ReadAll(
-		func() model.Model { return &UserWithNoTilde{} },
-		func(m model.Model) { results = append(results, m.(*UserWithNoTilde)) },
-	)
-	return results, err
 }
 
 type ShortAutoInc struct {
@@ -872,29 +717,15 @@ func (m *ShortAutoInc) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*ShortAutoInc) Allow() model.Action     { return ShortAutoIncModel.Allow }
+func (*ShortAutoIncList) Allow() model.Action { return ShortAutoIncModel.Allow }
+
 var ShortAutoInc_ = struct {
 	Id string
 	Value string
 }{
 	Id: "id",
 	Value: "value",
-}
-
-func ReadOneShortAutoInc(qb *orm.QB, model *ShortAutoInc) (*ShortAutoInc, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllShortAutoInc(qb *orm.QB) (ShortAutoIncList, error) {
-	var results ShortAutoIncList
-	err := qb.ReadAll(
-		func() model.Model { return &ShortAutoInc{} },
-		func(m model.Model) { results = append(results, m.(*ShortAutoInc)) },
-	)
-	return results, err
 }
 
 type OmitEmptyDemo struct {
@@ -936,6 +767,9 @@ func (m *OmitEmptyDemo) Validate(action byte) error {
 	return model.ValidateFields(action, m)
 }
 
+func (*OmitEmptyDemo) Allow() model.Action     { return OmitEmptyDemoModel.Allow }
+func (*OmitEmptyDemoList) Allow() model.Action { return OmitEmptyDemoModel.Allow }
+
 var OmitEmptyDemo_ = struct {
 	Id string
 	Email string
@@ -944,22 +778,5 @@ var OmitEmptyDemo_ = struct {
 	Id: "id",
 	Email: "email",
 	Nickname: "nickname",
-}
-
-func ReadOneOmitEmptyDemo(qb *orm.QB, model *OmitEmptyDemo) (*OmitEmptyDemo, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllOmitEmptyDemo(qb *orm.QB) (OmitEmptyDemoList, error) {
-	var results OmitEmptyDemoList
-	err := qb.ReadAll(
-		func() model.Model { return &OmitEmptyDemo{} },
-		func(m model.Model) { results = append(results, m.(*OmitEmptyDemo)) },
-	)
-	return results, err
 }
 

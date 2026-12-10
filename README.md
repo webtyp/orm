@@ -80,11 +80,18 @@ Generates `model_orm.go` next to each source file, containing the `type User str
 ### 3. Use it
 
 ```go
-func GetUser(db *orm.DB, id int64) (*user.User, error) {
-    return user.ReadOneUser(
-        db.Query(&user.User{}).Where("id").Eq(id),
-        &user.User{},
-    )
+func GetUser(db *orm.DB, id string) (*user.User, error) {
+    u := &user.User{}
+    if err := db.Query(u).Where(user.User_.Id).Eq(id).ReadOne(); err != nil {
+        return nil, err
+    }
+    return u, nil
+}
+
+func ActiveUsers(db *orm.DB) (user.UserList, error) {
+    var list user.UserList
+    err := db.Query(&user.User{}).Where(user.User_.IsActive).Eq(true).ReadList(&list)
+    return list, err
 }
 ```
 
@@ -136,7 +143,7 @@ The `ormc` generator produces:
 - `IsNil() bool`.
 - `Validate(action byte) error` (calling `model.ValidateFields`). Always generated.
 - `ModelName() string`.
-- `ReadOneT()`, `ReadAllT()`, `TList` type (for DB models).
+- `TList` (read into it with `qb.ReadList(&list)`) and `T_` column names (for DB models).
 - `SchemaExt() []model.FieldExt` (foreign keys; `model.FieldExt` lives in [webtyp/model](https://github.com/webtyp/model)).
 
 ## Persist a table through crud

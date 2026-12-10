@@ -136,6 +136,22 @@ func (qb *QB) ReadOne() error {
 
 // ReadAll executes the query and returns all results.
 func (qb *QB) ReadAll(new func() model.Model, onRow func(model.Model)) error {
+	var m model.Model
+	return qb.readRows(func() []any { m = new(); return m.Pointers() }, func() { onRow(m) })
+}
+
+// ReadList executes the query and appends every row to list, a generated <T>List:
+//
+//	var patients PatientList
+//	err := db.Query(&Patient{}).Where(Patient_.TenantId).Eq(tenant).ReadList(&patients)
+//
+// On an error the rows read so far stay in list.
+func (qb *QB) ReadList(list model.FielderSlice) error {
+	return qb.readRows(func() []any { return list.Append().Pointers() }, func() {})
+}
+
+// readRows runs the query; for each row, next gives the destinations to scan into and done is called after the scan.
+func (qb *QB) readRows(next func() []any, done func()) error {
 	if err := validateQuery(storage.ActionReadAll, qb.model); err != nil {
 		return err
 	}
@@ -166,11 +182,10 @@ func (qb *QB) ReadAll(new func() model.Model, onRow func(model.Model)) error {
 	defer rows.Close()
 
 	for rows.Next() {
-		m := new()
-		if err := rows.Scan(m.Pointers()...); err != nil {
+		if err := rows.Scan(next()...); err != nil {
 			return err
 		}
-		onRow(m)
+		done()
 	}
 	return rows.Err()
 }

@@ -208,6 +208,24 @@ func RunCoreTests(t *testing.T) {
 		}
 	})
 
+	// 5b. ReadList appends one row per result to the generated list
+	t.Run("ReadList", func(t *testing.T) {
+		mockCompiler := &mock.Compiler{}
+		mockExec := &mock.Executor{ReturnQueryRows: &mock.Rows{Count: 2}}
+		db := orm.New(mockConn{Executor: mockExec, Compiler: mockCompiler})
+
+		var users UserList
+		if err := db.Query(&User{}).ReadList(&users); err != nil {
+			t.Fatalf("ReadList failed: %v", err)
+		}
+		if mockCompiler.LastQuery.Action != storage.ActionReadAll {
+			t.Errorf("Expected ActionReadAll, got %v", mockCompiler.LastQuery.Action)
+		}
+		if users.Len() != 2 {
+			t.Errorf("Expected 2 users, got %d", users.Len())
+		}
+	})
+
 	// Test ReadAll Validation Error
 	t.Run("ReadAll Validation Error", func(t *testing.T) {
 		mockCompiler := &mock.Compiler{}
