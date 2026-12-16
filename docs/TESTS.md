@@ -34,3 +34,4 @@
 | [TestTextSearch_UpdateOfOtherFieldsKeepsIt](../tests/text_search_test.go) | UpdateFields of non-searchable fields leaves text_search untouched. |
 | [TestTextSearch_PartialUpdateWhoseConditionChanges](../tests/text_search_test.go) | A condition on a column the update changes still rewrites text_search. |
 | [TestTextSearch_FullUpdateWritesIt](../tests/text_search_test.go) | Update of the whole row recomputes text_search. |
+| [TestUnindexedReport](../tests/unindexed_test.go) | WithUnindexedReport reports reads whose Eq columns lack a leading index, PK, or Unique column, including inside Tx. |

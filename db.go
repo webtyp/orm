@@ -6,11 +6,14 @@ import (
 	"webtyp.com/storage"
 )
 
+const opEq = "="
+
 // DB represents an ergonomic handle over a storage backend (a storage.Conn). Consumers instantiate
 // it via New(). This type owns no contract — storage.Conn is the contract; DB is the fluent layer
 // on top of it (see docs/ARQUITECTURE.md).
 type DB struct {
-	conn storage.Conn
+	conn      storage.Conn
+	unindexed func(table string, fields []string)
 }
 
 // New wraps a storage.Conn (a backend's Executor+Compiler pair, e.g. sqlt.Open(dsn) or mem.New())
@@ -18,6 +21,63 @@ type DB struct {
 // so an Executor from one backend can never be paired with a Compiler from another.
 func New(conn storage.Conn) *DB {
 	return &DB{conn: conn}
+}
+
+// WithUnindexedReport returns a shallow copy of d that calls report when a read filters by Eq columns
+// none of which is the first column of the primary key, a unique field, or a declared model.Index.
+func (d *DB) WithUnindexedReport(report func(table string, fields []string)) *DB {
+	cp := *d
+	cp.unindexed = report
+	return &cp
+}
+
+func (d *DB) checkUnindexed(m model.Model, conds []storage.Condition) {
+	if d.unindexed == nil || m == nil {
+		return
+	}
+	var eqCols []string
+	for _, c := range conds {
+		if c.Operator() != opEq {
+			continue
+		}
+		col := c.Field()
+		if col == model.FieldTextSearch {
+			continue
+		}
+		eqCols = append(eqCols, col)
+	}
+	if len(eqCols) == 0 {
+		return
+	}
+	for _, col := range eqCols {
+		if isIndexedFirstColumn(m, col) {
+			return
+		}
+	}
+	d.unindexed(m.ModelName(), eqCols)
+}
+
+func isIndexedFirstColumn(m model.Model, col string) bool {
+	pkFound := false
+	for _, f := range m.Schema() {
+		if f.IsPK() && !pkFound {
+			pkFound = true
+			if f.Name == col {
+				return true
+			}
+		}
+		if f.IsUnique() && f.Name == col {
+			return true
+		}
+	}
+	if indexed, ok := m.(model.Indexed); ok {
+		for _, ix := range indexed.Indexes() {
+			if len(ix.Fields) > 0 && ix.Fields[0] == col {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // Create inserts a new model into the database.

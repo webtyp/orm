@@ -104,15 +104,10 @@ func (qb *QB) ReadOne() error {
 	if err := validateQuery(storage.ActionReadOne, qb.model); err != nil {
 		return err
 	}
-	schema := qb.model.Schema()
-	columns := make([]string, len(schema))
-	for i, f := range schema {
-		columns[i] = f.Name
-	}
 	q := storage.Query{
 		Action:     storage.ActionReadOne,
 		Table:      qb.model.ModelName(),
-		Columns:    columns,
+		Columns:    storage.Columns(qb.model.Schema()),
 		Conditions: qb.conds,
 		OrderBy:    qb.orderBy,
 		GroupBy:    qb.groupBy,
@@ -123,6 +118,7 @@ func (qb *QB) ReadOne() error {
 	if err != nil {
 		return err
 	}
+	qb.db.checkUnindexed(qb.model, qb.conds)
 
 	row := qb.db.conn.QueryRow(plan.Query, plan.Args...)
 	if err := row.Scan(qb.model.Pointers()...); err != nil {
@@ -155,15 +151,10 @@ func (qb *QB) readRows(next func() []any, done func()) error {
 	if err := validateQuery(storage.ActionReadAll, qb.model); err != nil {
 		return err
 	}
-	schema := qb.model.Schema()
-	columns := make([]string, len(schema))
-	for i, f := range schema {
-		columns[i] = f.Name
-	}
 	q := storage.Query{
 		Action:     storage.ActionReadAll,
 		Table:      qb.model.ModelName(),
-		Columns:    columns,
+		Columns:    storage.Columns(qb.model.Schema()),
 		Conditions: qb.conds,
 		OrderBy:    qb.orderBy,
 		GroupBy:    qb.groupBy,
@@ -174,6 +165,7 @@ func (qb *QB) readRows(next func() []any, done func()) error {
 	if err != nil {
 		return err
 	}
+	qb.db.checkUnindexed(qb.model, qb.conds)
 
 	rows, err := qb.db.conn.Query(plan.Query, plan.Args...)
 	if err != nil {
