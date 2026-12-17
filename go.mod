@@ -8,11 +8,9 @@ require (
 )
 
 require (
-	webtyp.com/crud v0.0.49
-	webtyp.com/storage v0.2.9
+	webtyp.com/crud v0.0.50
+	webtyp.com/storage v0.2.14
 )
-
-replace webtyp.com/storage => ../storage
 
 require (
 	webtyp.com/calendar v0.1.0 // indirect
