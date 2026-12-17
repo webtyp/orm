@@ -43,3 +43,15 @@ type boundConn struct {
 	storage.TxBoundExecutor
 	storage.Compiler
 }
+
+// FastQueryTableMeasurer returns the connection's way to measure its tables, and false when the backend has none
+// (it does not need it). Inside Tx it reaches the transaction's own connection, so the measurement sees the rows the
+// transaction inserted and has not committed.
+func (d *DB) FastQueryTableMeasurer() (storage.FastQueryTableMeasurer, bool) {
+	if b, inside := d.conn.(boundConn); inside {
+		m, ok := b.TxBoundExecutor.(storage.FastQueryTableMeasurer)
+		return m, ok
+	}
+	m, ok := d.conn.(storage.FastQueryTableMeasurer)
+	return m, ok
+}
