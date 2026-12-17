@@ -8,12 +8,12 @@ require (
 )
 
 require (
-	webtyp.com/crud v0.0.51
+	webtyp.com/crud v0.0.52
 	webtyp.com/storage v0.2.14
 )
 
 require (
-	webtyp.com/calendar v0.1.0 // indirect
+	webtyp.com/calendar v0.1.1 // indirect
 	webtyp.com/definitioncheck v0.0.17 // indirect
 	webtyp.com/escape v0.1.0 // indirect
 	webtyp.com/events v0.1.22 // indirect
@@ -21,8 +21,8 @@ require (
 	webtyp.com/filetype v0.1.5 // indirect
 	webtyp.com/json v0.5.40 // indirect
 	webtyp.com/msgtype v0.1.2 // indirect
-	webtyp.com/router v0.5.26 // indirect
-	webtyp.com/securityevent v0.0.10 // indirect
+	webtyp.com/router v0.5.27 // indirect
+	webtyp.com/securityevent v0.0.11 // indirect
 	webtyp.com/time v0.6.8 // indirect
-	webtyp.com/unixid v0.3.6 // indirect
+	webtyp.com/unixid v0.3.7 // indirect
 )
