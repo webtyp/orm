@@ -4,11 +4,11 @@ go 1.26.8
 
 require (
 	webtyp.com/fmt v1.0.6
-	webtyp.com/model v0.2.38
+	webtyp.com/model v0.2.39
 )
 
 require (
-	webtyp.com/crud v0.0.63
+	webtyp.com/crud v0.0.65
 	webtyp.com/storage v0.2.17
 )
 
